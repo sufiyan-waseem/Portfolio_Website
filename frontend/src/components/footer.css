@@ -1,0 +1,41 @@
+.footer-minimal {
+  background: #0b1220;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-minimal p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.footer-minimal span {
+  color: #22d3ee;
+  font-weight: 600;
+}
+
+.tech {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.back-to-top {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 14px;
+  text-decoration: none;
+  color: #22d3ee;
+  transition: 0.3s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
