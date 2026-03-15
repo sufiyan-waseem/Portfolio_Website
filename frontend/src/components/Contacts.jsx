@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { FaEnvelope, FaLinkedin, FaGithub, FaPhone } from "react-icons/fa";
 
 function Contact() {
@@ -9,6 +9,7 @@ function Contact() {
   });
 
   const [status, setStatus] = useState("");
+  const timerRef = useRef(null);
 
   const handleChange = (e) => {
     setFormData({
@@ -17,12 +18,22 @@ function Contact() {
     });
   };
 
+  const startHideTimer = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+
+    timerRef.current = setTimeout(() => {
+      setStatus("");
+    }, 15000); // 15 seconds
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("Sending...");
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("http://localhost:5000/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -33,11 +44,14 @@ function Contact() {
       if (response.ok) {
         setStatus("Message sent successfully ✅");
         setFormData({ name: "", email: "", message: "" });
+        startHideTimer(); // ✅ timer only here
       } else {
         setStatus("Something went wrong ❌");
+        startHideTimer();
       }
     } catch (error) {
       setStatus("Server error ❌");
+      startHideTimer();
     }
   };
 
@@ -59,9 +73,7 @@ function Contact() {
         a tech conversation.
       </p>
 
-      {/* Contact Cards */}
       <div style={cardContainer}>
-        {/* Email */}
         <a
           href="mailto:sufiyanwaseem729@gmail.com"
           style={cardStyle}
@@ -74,7 +86,6 @@ function Contact() {
           <p style={cardText}>sufiyanwaseem729@gmail.com</p>
         </a>
 
-        {/* LinkedIn */}
         <a
           href="https://www.linkedin.com/in/sufiyan-waseem"
           target="_blank"
@@ -89,7 +100,6 @@ function Contact() {
           <p style={cardText}>Connect Professionally</p>
         </a>
 
-        {/* GitHub */}
         <a
           href="https://github.com/sufiyan-waseem"
           target="_blank"
@@ -104,12 +114,7 @@ function Contact() {
           <p style={cardText}>View My Code</p>
         </a>
 
-        {/* Phone */}
-        <a
-          href="tel:+91 6396720761"
-          style={cardStyle}
-          className="contact-card"
-        >
+        <a href="tel:+916396720761" style={cardStyle} className="contact-card">
           <div style={iconStyle}>
             <FaPhone size={28} color="#22c55e" />
           </div>
@@ -118,8 +123,9 @@ function Contact() {
         </a>
       </div>
 
-      {/* Contact Form */}
-      <div style={{ marginTop: "80px", maxWidth: "600px", marginInline: "auto" }}>
+      <div
+        style={{ marginTop: "80px", maxWidth: "600px", marginInline: "auto" }}
+      >
         <form onSubmit={handleSubmit} style={formStyle}>
           <input
             type="text"
@@ -164,7 +170,7 @@ function Contact() {
 
 export default Contact;
 
-/* ===== Styles ===== */
+/* Styles same as before */
 
 const headingStyle = {
   fontSize: "36px",
@@ -205,8 +211,6 @@ const cardText = {
   color: "#94a3b8",
   fontSize: "14px",
 };
-
-/* ===== Form Styles ===== */
 
 const formStyle = {
   display: "flex",
