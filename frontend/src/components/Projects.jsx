@@ -8,7 +8,7 @@ function Projects() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    fetch("/api/projects")
+    fetch("https://portfolio-backend-o8o6.onrender.com/api/projects")
       .then((res) => res.json())
       .then((data) => setProjects(data))
       .catch((err) => console.log(err));
@@ -17,7 +17,6 @@ function Projects() {
       setVisible(true);
     }, 200);
   }, []);
-
   return (
     <section
       id="projects"
@@ -93,11 +92,7 @@ function Projects() {
               style={{ display: "flex", gap: "10px", justifyContent: "center" }}
             >
               {project.githubLink && (
-                <a
-                  href={project.githubLink}
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href={project.githubLink} target="_blank" rel="noreferrer">
                   <button style={buttonStyle}>GitHub</button>
                 </a>
               )}

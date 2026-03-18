@@ -1,7 +1,7 @@
 // Navbar.jsx
 // Fixed top navigation bar for the portfolio
 
-import "./navbar.css";
+import "./Navbar.css";
 
 function Navbar() {
   return (
